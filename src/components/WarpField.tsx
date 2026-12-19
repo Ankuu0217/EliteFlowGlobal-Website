@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 /**
- * WarpField equivalent (in-house, three.js): emerald/acid warp streaks and
+ * WarpField equivalent (in-house, three.js): emerald/lime warp streaks and
  * luminous tiles rushing past the camera. DPR capped, pauses offscreen,
  * renders one static frame under prefers-reduced-motion.
  */
@@ -20,7 +20,7 @@ export default function WarpField({ className = "" }: { className?: string }) {
     renderer.domElement.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block";
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x07080d, 0.017);
+    scene.fog = new THREE.FogExp2(0xf8f8f6, 0.013);
     const camera = new THREE.PerspectiveCamera(72, 1, 0.1, 120);
     camera.position.z = 6;
 
@@ -28,7 +28,7 @@ export default function WarpField({ className = "" }: { className?: string }) {
     const COUNT = 900;
     const pos = new Float32Array(COUNT * 6);
     const col = new Float32Array(COUNT * 6);
-    const palette = [new THREE.Color("#25d366"), new THREE.Color("#e4ff3a"), new THREE.Color("#6c3cf5"), new THREE.Color("#f8f6f0")];
+    const palette = [new THREE.Color("#0e9f5a"), new THREE.Color("#65a30d"), new THREE.Color("#6c3cf5"), new THREE.Color("#0ea5b7")];
     const seeds = Array.from({ length: COUNT }, () => {
       const angle = Math.random() * Math.PI * 2;
       const radius = 1.3 + Math.random() * 7.5;
@@ -46,7 +46,7 @@ export default function WarpField({ className = "" }: { className?: string }) {
     geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
     const lines = new THREE.LineSegments(
       geo,
-      new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.95 }),
+      new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.55 }),
     );
     scene.add(lines);
 
@@ -57,7 +57,7 @@ export default function WarpField({ className = "" }: { className?: string }) {
       const c = palette[i % palette.length];
       const m = new THREE.Mesh(
         tileGeo,
-        new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.3, side: THREE.DoubleSide }),
+        new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.16, side: THREE.DoubleSide }),
       );
       const angle = Math.random() * Math.PI * 2;
       const radius = 2.4 + Math.random() * 7;

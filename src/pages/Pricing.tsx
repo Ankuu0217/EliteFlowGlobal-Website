@@ -40,23 +40,23 @@ export default function Pricing() {
               <article
                 className={`relative flex h-full flex-col rounded-[1.75rem] p-7 ${
                   tier.featured
-                    ? "border border-acid/50 bg-gradient-to-b from-acid/12 to-panel shadow-[0_0_50px_rgba(228,255,58,.12)]"
+                    ? "border border-lime-600/50 bg-gradient-to-b from-lime-200/70 to-panel shadow-[0_24px_60px_-24px_rgba(101,163,13,.45)]"
                     : "glass"
                 }`}
               >
                 {tier.featured && (
-                  <span className="absolute -top-3 left-6 inline-flex items-center gap-1.5 rounded-full bg-acid px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink-2">
+                  <span className="absolute -top-3 left-6 inline-flex items-center gap-1.5 rounded-full bg-acid px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#101014]">
                     <Sparkles size={12} aria-hidden /> Most chosen
                   </span>
                 )}
                 <h2 className="font-display text-2xl font-semibold text-cream">{tier.name}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{tier.blurb}</p>
-                <p className="mt-6 font-display text-lg font-semibold text-acid">{tier.priceNote}</p>
+                <p className="mt-6 font-display text-lg font-semibold text-lime-800">{tier.priceNote}</p>
                 <p className="mt-1 text-xs text-dim">Plus Meta per-message charges, passed through at cost.</p>
                 <ul className="mt-6 flex-1 space-y-3 border-t border-line pt-6">
                   {tier.features.map((f) => (
                     <li key={f} className="flex gap-2.5 text-sm text-cream/90">
-                      <Check size={16} className="mt-0.5 shrink-0 text-wa" aria-hidden /> {f}
+                      <Check size={16} className="mt-0.5 shrink-0 text-emerald-700" aria-hidden /> {f}
                     </li>
                   ))}
                 </ul>
@@ -68,7 +68,7 @@ export default function Pricing() {
           ))}
         </div>
         <Reveal className="mt-8">
-          <p className="rounded-3xl border border-line bg-panel/60 px-6 py-5 text-sm leading-relaxed text-muted">
+          <p className="rounded-3xl border border-line bg-white/70 px-6 py-5 text-sm leading-relaxed text-muted">
             <strong className="text-cream">How WhatsApp pricing works:</strong> Meta charges
             per conversation/message depending on category (marketing, utility,
             authentication, service) and country. Those charges are passed through
@@ -92,7 +92,7 @@ export default function Pricing() {
                 <tr className="border-b border-line">
                   <th scope="col" className="px-6 py-5 font-medium text-muted">Feature</th>
                   {pricingTiers.map((t) => (
-                    <th key={t.name} scope="col" className={`px-4 py-5 font-display text-base font-semibold ${t.featured ? "text-acid" : "text-cream"}`}>
+                    <th key={t.name} scope="col" className={`px-4 py-5 font-display text-base font-semibold ${t.featured ? "text-lime-800" : "text-cream"}`}>
                       {t.name}
                     </th>
                   ))}
@@ -105,7 +105,7 @@ export default function Pricing() {
                     {row.tiers.map((v, i) => (
                       <td key={i} className="px-4 py-4 text-muted">
                         {v === true ? (
-                          <Check size={17} className="text-wa" aria-label="Included" />
+                          <Check size={17} className="text-emerald-700" aria-label="Included" />
                         ) : v === false ? (
                           <Minus size={17} className="text-dim" aria-label="Not included" />
                         ) : (
@@ -135,14 +135,14 @@ export default function Pricing() {
                   "Quality monitoring so your number stays healthy",
                 ].map((t) => (
                   <li key={t} className="flex gap-3 text-[15px] text-cream/90">
-                    <Check size={18} className="mt-0.5 shrink-0 text-wa" aria-hidden /> {t}
+                    <Check size={18} className="mt-0.5 shrink-0 text-emerald-700" aria-hidden /> {t}
                   </li>
                 ))}
               </ul>
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="h-full rounded-[2rem] border border-acid/25 bg-gradient-to-br from-acid/10 via-panel to-ink-2 p-8 sm:p-10">
+            <div className="h-full rounded-[2rem] border border-lime-600/25 bg-gradient-to-br from-lime-200/60 via-panel to-ink-2 p-8 sm:p-10">
               <p className="eyebrow">Own it instead</p>
               <h2 className="font-display mt-4 text-3xl font-semibold tracking-tight text-cream">
                 Source-code & white-label licensing

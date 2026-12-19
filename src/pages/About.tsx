@@ -72,7 +72,7 @@ export default function About() {
           {processSteps.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.07}>
               <li className="glass card-hover h-full rounded-3xl p-6">
-                <p className="font-mono text-sm font-semibold text-acid">0{i + 1}</p>
+                <p className="font-mono text-sm font-semibold text-lime-800">0{i + 1}</p>
                 <h3 className="font-display mt-3 text-base font-semibold text-cream">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{s.body}</p>
               </li>
@@ -88,7 +88,7 @@ export default function About() {
             {values.map(({ icon: Icon, title, body }, i) => (
               <Reveal key={title} delay={(i % 2) * 0.08}>
                 <article className="glass card-hover h-full rounded-3xl p-7 sm:p-8">
-                  <Icon size={26} className="text-acid" aria-hidden />
+                  <Icon size={26} className="text-lime-800" aria-hidden />
                   <h3 className="font-display mt-5 text-xl font-semibold text-cream">{title}</h3>
                   <p className="mt-2.5 leading-relaxed text-muted">{body}</p>
                 </article>
@@ -108,7 +108,7 @@ export default function About() {
           {site.locations.map((city, i) => (
             <Reveal key={city} delay={i * 0.08}>
               <div className="glass card-hover rounded-3xl p-8 text-center">
-                <MapPin size={26} className="mx-auto text-wa" aria-hidden />
+                <MapPin size={26} className="mx-auto text-emerald-700" aria-hidden />
                 <p className="font-display mt-4 text-2xl font-semibold text-cream">{city}</p>
                 <p className="mt-1.5 text-sm text-dim">
                   {city === "Gurugram" ? "Gurugram, Haryana" : "India"}

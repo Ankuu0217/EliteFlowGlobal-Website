@@ -45,13 +45,13 @@ export default function Ads() {
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Ad to CRM funnel">
           {funnel.map(({ icon: Icon, title, body }, i) => (
             <Reveal key={title} delay={i * 0.09}>
-              <li className="relative h-full overflow-hidden rounded-3xl border border-line bg-gradient-to-b from-violet/15 to-transparent p-7">
+              <li className="relative h-full overflow-hidden rounded-3xl border border-line bg-gradient-to-b from-violet-200/50 to-white p-7">
                 <p className="font-mono text-xs text-dim">0{i + 1}</p>
-                <Icon size={28} className="mt-4 text-acid" aria-hidden />
+                <Icon size={28} className="mt-4 text-lime-800" aria-hidden />
                 <h2 className="font-display mt-3 text-2xl font-semibold text-cream">{title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{body}</p>
                 {i < funnel.length - 1 && (
-                  <span className="absolute -right-2 top-1/2 hidden -translate-y-1/2 text-lg text-wa lg:block" aria-hidden>→</span>
+                  <span className="absolute -right-2 top-1/2 hidden -translate-y-1/2 text-lg text-emerald-700 lg:block" aria-hidden>→</span>
                 )}
               </li>
             </Reveal>
@@ -69,7 +69,7 @@ export default function Ads() {
           {features.map(({ icon: Icon, title, body }, i) => (
             <Reveal key={title} delay={(i % 2) * 0.08}>
               <article className="glass card-hover h-full rounded-3xl p-7 sm:p-8">
-                <Icon size={26} className="text-wa" aria-hidden />
+                <Icon size={26} className="text-emerald-700" aria-hidden />
                 <h3 className="font-display mt-5 text-xl font-semibold text-cream">{title}</h3>
                 <p className="mt-2.5 leading-relaxed text-muted">{body}</p>
               </article>

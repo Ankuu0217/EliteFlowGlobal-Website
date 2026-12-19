@@ -151,10 +151,10 @@ export function Btn({
 }) {
   const styles =
     variant === "acid"
-      ? "bg-acid text-ink-2 hover:shadow-[0_0_36px_rgba(228,255,58,.35)]"
+      ? "bg-[#101014] text-white shadow-[0_14px_32px_-14px_rgba(16,16,20,.55)] hover:bg-[#23232b]"
       : variant === "wa"
-        ? "bg-wa text-ink-2 hover:shadow-[0_0_36px_rgba(37,211,102,.4)]"
-        : "glass text-cream hover:border-acid/40";
+        ? "bg-emerald-700 text-white shadow-[0_14px_32px_-14px_rgba(4,120,87,.6)] hover:bg-emerald-800"
+        : "border border-line bg-white/85 text-cream shadow-sm hover:border-[#101014]/30";
   const cls = `group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 ${styles} ${className}`;
   const inner = (
     <>
@@ -173,7 +173,7 @@ export function FaqList({ faqs }: { faqs: { q: string; a: string }[] }) {
         <details key={f.q} className="faq group">
           <summary className="flex items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-semibold text-cream sm:text-lg">
             {f.q}
-            <Plus size={20} className="faq-plus shrink-0 text-acid" aria-hidden />
+            <Plus size={20} className="faq-plus shrink-0 text-lime-800" aria-hidden />
           </summary>
           <p className="px-6 pb-6 leading-relaxed text-muted">{f.a}</p>
         </details>
@@ -202,31 +202,31 @@ export function CtaBand({
 }) {
   return (
     <Section className="py-20 sm:py-28">
-      <div className="noise relative overflow-hidden rounded-[2rem] border border-line">
+      <div className="noise relative overflow-hidden rounded-[2rem] border border-line shadow-[0_32px_72px_-36px_rgba(16,16,20,.35)]">
         <LazyMount className="absolute inset-0" minHeight={420}>
           <Suspense fallback={null}>
             <FieldSoftBlurred
-              background="#07080d"
-              baseColor="#123d24"
-              accentColor="#6c3cf5"
+              background="#f2f5ec"
+              baseColor="#5ec98d"
+              accentColor="#9d7bfa"
               speed={34}
               scale={110}
               style={{ minWidth: 0, minHeight: 0, width: "100%", height: "100%" }}
             />
           </Suspense>
         </LazyMount>
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/35 to-transparent" aria-hidden />
+        <div className="absolute inset-0 bg-gradient-to-t from-white/70 via-white/25 to-transparent" aria-hidden />
         <div className="relative px-6 py-16 text-center sm:px-12 sm:py-24">
           <p className="eyebrow">{site.tagline}</p>
           <h2 className="font-display mx-auto mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight text-cream sm:text-6xl">
             {title}
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-cream/80">{body}</p>
+          <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-muted">{body}</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Btn to={primaryTo}>{primary}</Btn>
             <Btn to={secondaryTo} variant="ghost">{secondary}</Btn>
           </div>
-          <p className="mt-6 font-mono text-xs tracking-wider text-cream/60">
+          <p className="mt-6 font-mono text-xs tracking-wider text-dim">
             {site.email} · {site.phoneDisplay}
           </p>
         </div>
@@ -250,8 +250,8 @@ export function PageHero({
   return (
     <div className="noise relative overflow-hidden">
       <div className="gridlines absolute inset-0 opacity-60 [mask-image:radial-gradient(70%_60%_at_50%_0%,black,transparent)]" aria-hidden />
-      <div className="absolute -top-40 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-violet/25 blur-[120px]" aria-hidden />
-      <div className="absolute right-[-8rem] top-24 h-72 w-72 rounded-full bg-wa/15 blur-[100px]" aria-hidden />
+      <div className="absolute -top-40 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-violet-300/40 blur-[120px]" aria-hidden />
+      <div className="absolute right-[-8rem] top-24 h-72 w-72 rounded-full bg-emerald-300/35 blur-[100px]" aria-hidden />
       <Section className="relative pb-16 pt-36 sm:pt-44">
         <Reveal>
           <p className="eyebrow">{eyebrow}</p>

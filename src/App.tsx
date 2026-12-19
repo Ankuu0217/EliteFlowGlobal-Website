@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Link, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import Nav from "@/components/Nav";
-import { Btn, LazyMount, Seo } from "@/components/ui";
+import { Btn, Seo } from "@/components/ui";
 
 const Home = lazy(() => import("@/pages/Home"));
 const Platform = lazy(() => import("@/pages/Platform"));
@@ -14,7 +14,7 @@ const About = lazy(() => import("@/pages/About"));
 const Contact = lazy(() => import("@/pages/Contact"));
 const Privacy = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Privacy })));
 const Terms = lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Terms })));
-const VaneFooterSection = lazy(() => import("@/components/originkit/footer-05"));
+import Footer from "@/components/Footer";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -57,7 +57,7 @@ function NotFound() {
   return (
     <div className="noise relative overflow-hidden">
       <Seo title="Page not found — EliteFlowGlobal" description="This page doesn't exist. Head back to the EliteFlowGlobal home page." />
-      <div className="absolute left-1/2 top-0 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-violet/25 blur-[120px]" aria-hidden />
+      <div className="absolute left-1/2 top-0 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-violet-300/40 blur-[120px]" aria-hidden />
       <div className="relative mx-auto max-w-3xl px-5 pb-28 pt-44 text-center sm:px-8">
         <p className="eyebrow">404</p>
         <h1 className="font-display mt-5 text-5xl font-semibold tracking-tight text-cream sm:text-7xl">
@@ -72,9 +72,9 @@ function NotFound() {
           <Btn to="/contact" variant="ghost">Book a live demo</Btn>
         </div>
         <p className="mt-10 text-sm text-dim">
-          Or jump to <Link className="text-acid underline underline-offset-4" to="/platform">Platform</Link>,{" "}
-          <Link className="text-acid underline underline-offset-4" to="/pricing">Pricing</Link> or{" "}
-          <Link className="text-acid underline underline-offset-4" to="/source-code">Source Code</Link>.
+          Or jump to <Link className="text-lime-800 underline underline-offset-4" to="/platform">Platform</Link>,{" "}
+          <Link className="text-lime-800 underline underline-offset-4" to="/pricing">Pricing</Link> or{" "}
+          <Link className="text-lime-800 underline underline-offset-4" to="/source-code">Source Code</Link>.
         </p>
       </div>
     </div>
@@ -88,7 +88,7 @@ export default function App() {
       <InternalLinkInterceptor />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-acid focus:px-5 focus:py-2.5 focus:font-semibold focus:text-ink-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#101014] focus:px-5 focus:py-2.5 focus:font-semibold focus:text-white"
         onClick={(e) => {
           e.preventDefault();
           document.getElementById("main")?.focus();
@@ -115,12 +115,7 @@ export default function App() {
           </Routes>
         </Suspense>
       </main>
-      {/* Originkit footer-05 (rebranded copy/brand only), mounted near viewport */}
-      <LazyMount minHeight={640}>
-        <Suspense fallback={<div className="min-h-[640px] bg-[#05060a]" aria-hidden />}>
-          <VaneFooterSection />
-        </Suspense>
-      </LazyMount>
+      <Footer />
     </BrowserRouter>
   );
 }

@@ -21,10 +21,10 @@ function LegalShell({
       <Section className="pb-24">
         <Reveal>
           <div className="glass mx-auto max-w-3xl rounded-[2rem] p-8 sm:p-12">
-            <p className="rounded-2xl border border-acid/30 bg-acid/10 px-5 py-4 text-sm leading-relaxed text-cream">
+            <p className="rounded-2xl border border-lime-600/30 bg-lime-100/70 px-5 py-4 text-sm leading-relaxed text-cream">
               This is a plain-language placeholder while our final policy is being
               reviewed. Questions in the meantime:{" "}
-              <a className="font-semibold text-acid underline underline-offset-4" href={`mailto:${site.email}`}>
+              <a className="font-semibold text-lime-800 underline underline-offset-4" href={`mailto:${site.email}`}>
                 {site.email}
               </a>
               .

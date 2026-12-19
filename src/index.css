@@ -1,23 +1,28 @@
-/* EliteFlowGlobal design system.
-   Fonts actually used: Inter Tight (display), Inter (body), JetBrains Mono
-   (labels), Kalam (handwritten marker accent). Originkit hero/footer load
-   Michroma + Switzer locally from /public/originkit — see fonts-local.css.
-   The CLI's original ~18-family Google Fonts import was trimmed to these. */
+/* EliteFlowGlobal design system — LIGHT premium redesign (Dec 2026).
+   Inspired by the Refero reference screen the owner chose: bright near-white
+   canvas, spacious editorial composition, slim nav, calm centred hero with a
+   radial collage of floating saturated product cards. Layout/style inspiration
+   only — all copy, cards and assets are original EliteFlowGlobal.
+   Fonts: Inter Tight (display), Inter (body), JetBrains Mono (labels),
+   Kalam (handwritten marker accent, used sparingly). */
 @import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Kalam:wght@400;700&display=swap");
 @import "tailwindcss";
 @import "./originkit-section-theme.css";
 
 @theme {
-  --color-ink: #07080d;
-  --color-ink-2: #0b0b0f;
-  --color-panel: #101118;
-  --color-cream: #f8f6f0;
-  --color-muted: #a7abb8;
-  --color-dim: #7d818e;
+  /* Token names kept from the dark theme so every page re-skins at once;
+     values are now the light palette:
+     ink = canvas, ink-2 = alt band, panel = card, cream = foreground ink. */
+  --color-ink: #f8f8f6;
+  --color-ink-2: #f0efe9;
+  --color-panel: #ffffff;
+  --color-cream: #101014;
+  --color-muted: #4f5058;
+  --color-dim: #62636b;
   --color-acid: #e4ff3a;
   --color-wa: #25d366;
   --color-violet: #6c3cf5;
-  --color-line: rgba(248, 246, 240, 0.09);
+  --color-line: rgba(16, 16, 20, 0.1);
   --font-display: "Inter Tight", Inter, system-ui, sans-serif;
   --font-sans: Inter, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -34,9 +39,9 @@ body {
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
-::selection { background: var(--color-acid); color: #0b0b0f; }
+::selection { background: var(--color-acid); color: #101014; }
 :focus-visible {
-  outline: 2px solid var(--color-acid);
+  outline: 2px solid #4d7c0f;
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -50,7 +55,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-acid);
+  color: #4d7c0f;
 }
 .eyebrow::before {
   content: "";
@@ -66,25 +71,29 @@ body {
 .marker {
   font-family: var(--font-marker);
   font-weight: 700;
-  color: var(--color-acid);
+  color: #4d7c0f;
   letter-spacing: 0;
   white-space: nowrap;
 }
 
+/* White card surface (was dark glass) with soft multilevel shadow. */
 .glass {
-  background: linear-gradient(160deg, rgba(248,246,240,.07), rgba(248,246,240,.025));
+  background: rgba(255, 255, 255, 0.82);
   border: 1px solid var(--color-line);
+  box-shadow:
+    0 1px 2px rgba(16, 16, 20, 0.04),
+    0 12px 32px -16px rgba(16, 16, 20, 0.14);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
 .dotted {
-  background-image: radial-gradient(circle, rgba(248,246,240,.13) 1px, transparent 1.4px);
+  background-image: radial-gradient(circle, rgba(16, 16, 20, 0.14) 1px, transparent 1.4px);
   background-size: 18px 18px;
 }
 .gridlines {
   background-image:
-    linear-gradient(rgba(248,246,240,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(248,246,240,.045) 1px, transparent 1px);
+    linear-gradient(rgba(16, 16, 20, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 16, 20, 0.05) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 .noise::after {
@@ -92,21 +101,24 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
 }
 .text-gradient {
-  background: linear-gradient(92deg, #f8f6f0 20%, #e4ff3a 55%, #25d366 80%, #b79cff);
+  background: linear-gradient(92deg, #101014 10%, #0b6e4f 45%, #4d7c0f 70%, #6c3cf5);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .card-hover {
-  transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s, background .35s;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s, box-shadow .35s;
 }
 .card-hover:hover {
   transform: translateY(-4px);
-  border-color: rgba(228,255,58,.35);
+  border-color: rgba(101, 163, 13, 0.45);
+  box-shadow:
+    0 2px 4px rgba(16, 16, 20, 0.05),
+    0 24px 48px -20px rgba(16, 16, 20, 0.22);
 }
 .grid > * { min-width: 0; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -124,60 +136,25 @@ details.faq[open] .faq-plus { transform: rotate(45deg); }
 @keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
 .animate-pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
 
-/* ---------- Originkit hero (hero-90) brand overrides ----------
-   Mechanics/effects untouched; only palette variables + wordmark sizing
-   are re-pointed at EliteFlowGlobal colours from our own stylesheet.
-   Doubled class beats post.css specificity regardless of bundle order. */
-.vt.vt {
-  --ink: #0b0b0f;
-  --muted: #55565e;
-  --amber: #0c7a3e;
-  --ground: #f1efe6;
-  --line: rgba(11, 11, 15, 0.12);
-  background: radial-gradient(90% 70% at 50% 60%, #faf8f1, var(--ground) 70%);
+/* Hero floating-card collage: gentle drift, transform/opacity only. */
+@keyframes hero-drift {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+  50% { transform: translateY(-12px) rotate(var(--tilt, 0deg)); }
 }
-.vt.vt .vt-word {
-  font-size: 10.2vw;
-  letter-spacing: -0.03em;
+.hero-card {
+  animation: hero-drift var(--drift, 7s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform;
 }
-.vt.vt .vt-tag { color: #e4ff3a; }
-.vt.vt .vt-head { white-space: normal; }
-@media (max-width: 860px) {
-  .vt.vt .vt-mission {
-    display: flex;
-    left: 16px;
-    right: 16px;
-    top: auto;
-    bottom: 92px;
-    max-width: 340px;
-    font-size: 14px;
-  }
-  .vt.vt .vt-head { font-size: 24px; }
-  .vt.vt .vt-word { font-size: 11.5vw; top: 26%; }
-  .vt.vt .vt-logo span { font-size: 11px; }
-  .vt.vt .vt-top > :last-child { padding: 10px 12px !important; font-size: 10px !important; white-space: nowrap; }
-  .vt.vt .vt-stat { display: none; }
-}
-
-/* ---------- Originkit footer (footer-05) brand overrides ---------- */
-.vfoot.vfoot {
-  --vf-accent-2: #e4ff3a;
-  min-height: 0;
-  background:
-    radial-gradient(90% 80% at 78% 112%, rgba(108,60,245,.30), transparent 60%),
-    radial-gradient(70% 60% at 8% 108%, rgba(37,211,102,.14), transparent 60%),
-    #05060a;
-}
-.vfoot.vfoot .vfoot-stage { aspect-ratio: 1360 / 330; }
-@media (max-width: 720px) {
-  .vfoot.vfoot .vfoot-top { grid-template-columns: 1fr; gap: 36px; }
-  .vfoot.vfoot .vfoot-cols { grid-template-columns: 1fr 1fr; }
-  .vfoot.vfoot .vfoot-stage { aspect-ratio: 4 / 1.6; }
+.hero-card-inner {
+  box-shadow:
+    0 2px 6px rgba(16, 16, 20, 0.08),
+    0 32px 64px -24px rgba(16, 16, 20, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-marquee, .animate-floaty, .animate-pulse-dot { animation: none; }
+  .animate-marquee, .animate-floaty, .animate-pulse-dot, .hero-card { animation: none; }
   .card-hover { transition: none; }
   .card-hover:hover { transform: none; }
 }

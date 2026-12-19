@@ -15,12 +15,12 @@ import {
  * summaries; full detail lives on /platform.
  */
 const modules = [
-  { icon: Megaphone, title: "Campaigns", body: "Segmented broadcasts with scheduling, personalisation variables and quality monitoring.", tone: "from-wa/25" },
-  { icon: Inbox, title: "Shared Inbox", body: "One business number for the whole team — assignments, labels, canned replies, AI drafts.", tone: "from-violet/30" },
-  { icon: LayoutTemplate, title: "Templates", body: "A managed library of marketing, utility and authentication templates, approval handled.", tone: "from-acid/20" },
-  { icon: BarChart3, title: "Analytics", body: "Delivered, read and replied on every send — plus funnel views from ad click to order.", tone: "from-wa/20" },
-  { icon: Bot, title: "Automation", body: "Chatbot flows and AI agents that qualify leads, book calls and follow up around the clock.", tone: "from-violet/25" },
-  { icon: Code2, title: "API & Webhooks", body: "Send messages and receive events from your CRM, store or backend with a clean REST API.", tone: "from-acid/15" },
+  { icon: Megaphone, title: "Campaigns", body: "Segmented broadcasts with scheduling, personalisation variables and quality monitoring.", tone: "from-emerald-200/70" },
+  { icon: Inbox, title: "Shared Inbox", body: "One business number for the whole team — assignments, labels, canned replies, AI drafts.", tone: "from-violet-200/70" },
+  { icon: LayoutTemplate, title: "Templates", body: "A managed library of marketing, utility and authentication templates, approval handled.", tone: "from-lime-200/80" },
+  { icon: BarChart3, title: "Analytics", body: "Delivered, read and replied on every send — plus funnel views from ad click to order.", tone: "from-teal-200/70" },
+  { icon: Bot, title: "Automation", body: "Chatbot flows and AI agents that qualify leads, book calls and follow up around the clock.", tone: "from-violet-200/60" },
+  { icon: Code2, title: "API & Webhooks", body: "Send messages and receive events from your CRM, store or backend with a clean REST API.", tone: "from-lime-200/60" },
 ];
 
 export default function GalleryRibbon() {
@@ -76,7 +76,7 @@ export default function GalleryRibbon() {
               aria-hidden={facing < -0.2}
             >
               <div className={`pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-br ${tone} to-transparent`} aria-hidden />
-              <Icon size={26} className="relative text-acid" aria-hidden />
+              <Icon size={26} className="relative text-lime-800" aria-hidden />
               <h3 className="font-display relative mt-4 text-xl font-semibold text-cream">{title}</h3>
               <p className="relative mt-2 text-sm leading-relaxed text-muted">{body}</p>
             </article>

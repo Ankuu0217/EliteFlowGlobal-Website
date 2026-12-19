@@ -86,7 +86,7 @@ export default function Platform() {
           {capabilities.map(({ icon: Icon, title, body }, i) => (
             <Reveal key={title} delay={(i % 3) * 0.08}>
               <article className="glass card-hover h-full rounded-3xl p-7">
-                <Icon size={24} className="text-acid" aria-hidden />
+                <Icon size={24} className="text-lime-800" aria-hidden />
                 <h3 className="font-display mt-5 text-lg font-semibold text-cream">{title}</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-muted">{body}</p>
               </article>
@@ -100,7 +100,7 @@ export default function Platform() {
 
       {/* Automation / AI agents */}
       <div id="automation" className="relative scroll-mt-28 border-y border-line bg-ink-2">
-        <div className="absolute left-[-6rem] top-10 h-72 w-72 rounded-full bg-violet/20 blur-[110px]" aria-hidden />
+        <div className="absolute left-[-6rem] top-10 h-72 w-72 rounded-full bg-violet-300/40 blur-[110px]" aria-hidden />
         <Section className="relative py-20 sm:py-28">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <Reveal>
@@ -121,7 +121,7 @@ export default function Platform() {
                   "Ad optimisation informed by real conversation outcomes",
                 ].map((t) => (
                   <li key={t} className="flex gap-3 text-[15px] text-cream/90">
-                    <Check size={18} className="mt-0.5 shrink-0 text-wa" aria-hidden /> {t}
+                    <Check size={18} className="mt-0.5 shrink-0 text-emerald-700" aria-hidden /> {t}
                   </li>
                 ))}
               </ul>
@@ -136,20 +136,20 @@ export default function Platform() {
             <Reveal delay={0.12}>
               <div className="glass rounded-[1.75rem] p-6 sm:p-8" aria-label="Illustrative AI agent conversation">
                 <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-dim">
-                  <Bot size={15} className="text-acid" aria-hidden /> AI agent · illustrative chat
+                  <Bot size={15} className="text-lime-800" aria-hidden /> AI agent · illustrative chat
                 </p>
                 <div className="mt-5 space-y-3 text-sm leading-relaxed">
-                  <p className="max-w-[85%] rounded-2xl rounded-tl-md bg-cream/8 p-3.5 text-cream">
+                  <p className="max-w-[85%] rounded-2xl rounded-tl-md bg-[#101014]/[.05] p-3.5 text-cream">
                     Hi, do you deliver to Gurugram? And what's the price for the annual plan?
                   </p>
-                  <p className="ml-auto max-w-[85%] rounded-2xl rounded-tr-md bg-[#14532d] p-3.5 text-cream">
+                  <p className="ml-auto max-w-[85%] rounded-2xl rounded-tr-md bg-emerald-100 p-3.5 text-cream">
                     Yes, we deliver across Gurugram. The annual plan details are on the way —
                     would you like a 10-minute call tomorrow to walk through it?
                   </p>
-                  <p className="max-w-[85%] rounded-2xl rounded-tl-md bg-cream/8 p-3.5 text-cream">
+                  <p className="max-w-[85%] rounded-2xl rounded-tl-md bg-[#101014]/[.05] p-3.5 text-cream">
                     Tomorrow 11 works.
                   </p>
-                  <p className="ml-auto max-w-[85%] rounded-2xl rounded-tr-md bg-[#14532d] p-3.5 text-cream">
+                  <p className="ml-auto max-w-[85%] rounded-2xl rounded-tr-md bg-emerald-100 p-3.5 text-cream">
                     Booked for 11:00 AM. I've sent a calendar invite and noted your questions
                     for the team. ✓
                   </p>
@@ -179,9 +179,9 @@ export default function Platform() {
             <Btn to="/contact" variant="ghost" className="mt-8">Talk to us about API access</Btn>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="overflow-hidden rounded-[1.75rem] border border-line bg-[#0a0b12]">
+            <div className="overflow-hidden rounded-[1.75rem] border border-line bg-[#f4f4f0] shadow-[0_24px_56px_-32px_rgba(16,16,20,.35)]">
               <p className="flex items-center gap-2 border-b border-line px-5 py-3.5 font-mono text-xs text-muted">
-                <Braces size={15} className="text-acid" aria-hidden /> send-template-message.js
+                <Braces size={15} className="text-lime-800" aria-hidden /> send-template-message.js
                 <span className="ml-auto text-dim">illustrative</span>
               </p>
               <pre className="overflow-x-auto p-5 text-[13px] leading-relaxed text-cream/85">
@@ -207,7 +207,7 @@ export default function Platform() {
           ].map(([title, body], i) => (
             <Reveal key={title} delay={i * 0.08}>
               <article className="glass card-hover h-full rounded-3xl p-7">
-                <ShieldCheck size={24} className="text-wa" aria-hidden />
+                <ShieldCheck size={24} className="text-emerald-700" aria-hidden />
                 <h3 className="font-display mt-5 text-lg font-semibold text-cream">{title}</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-muted">{body}</p>
               </article>

@@ -70,8 +70,8 @@ export default function Contact() {
   };
 
   const inputCls =
-    "mt-1.5 w-full rounded-2xl border border-line bg-cream/[.04] px-4 py-3 text-cream placeholder:text-dim transition-colors focus:border-acid/60 focus:outline-none";
-  const errCls = "mt-1.5 text-sm text-red-300";
+    "mt-1.5 w-full rounded-2xl border border-line bg-white px-4 py-3 text-cream placeholder:text-dim transition-colors focus:border-emerald-600/60 focus:outline-none";
+  const errCls = "mt-1.5 text-sm text-red-700";
 
   return (
     <>
@@ -90,8 +90,8 @@ export default function Contact() {
           <Reveal>
             <div className="space-y-4">
               <a href={`mailto:${site.email}`} className="glass card-hover flex items-center gap-4 rounded-3xl p-6">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-wa/30 to-violet/30">
-                  <Mail size={21} className="text-acid" aria-hidden />
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-emerald-200/70 to-violet-200/70">
+                  <Mail size={21} className="text-lime-800" aria-hidden />
                 </span>
                 <span>
                   <span className="block font-mono text-[11px] uppercase tracking-widest text-dim">Email</span>
@@ -99,8 +99,8 @@ export default function Contact() {
                 </span>
               </a>
               <a href={site.phoneHref} className="glass card-hover flex items-center gap-4 rounded-3xl p-6">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-wa/30 to-violet/30">
-                  <Phone size={21} className="text-acid" aria-hidden />
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-emerald-200/70 to-violet-200/70">
+                  <Phone size={21} className="text-lime-800" aria-hidden />
                 </span>
                 <span>
                   <span className="block font-mono text-[11px] uppercase tracking-widest text-dim">Call / WhatsApp</span>
@@ -108,8 +108,8 @@ export default function Contact() {
                 </span>
               </a>
               <div className="glass flex items-center gap-4 rounded-3xl p-6">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-wa/30 to-violet/30">
-                  <MapPin size={21} className="text-acid" aria-hidden />
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-emerald-200/70 to-violet-200/70">
+                  <MapPin size={21} className="text-lime-800" aria-hidden />
                 </span>
                 <span>
                   <span className="block font-mono text-[11px] uppercase tracking-widest text-dim">Locations</span>
@@ -118,9 +118,9 @@ export default function Contact() {
                   </span>
                 </span>
               </div>
-              <div className="rounded-3xl border border-acid/25 bg-gradient-to-br from-acid/10 via-panel to-ink-2 p-6">
+              <div className="rounded-3xl border border-lime-600/25 bg-gradient-to-br from-lime-200/60 via-panel to-ink-2 p-6">
                 <p className="flex items-center gap-2 font-display text-lg font-semibold text-cream">
-                  <Clock3 size={19} className="text-acid" aria-hidden /> What happens next
+                  <Clock3 size={19} className="text-lime-800" aria-hidden /> What happens next
                 </p>
                 <ol className="mt-4 space-y-2.5 text-sm leading-relaxed text-muted">
                   <li>1. We read your message and reply personally — no auto-responder maze.</li>
@@ -135,7 +135,7 @@ export default function Contact() {
             {sent ? (
               <div className="glass grid h-full place-items-center rounded-[2rem] p-10 text-center" role="status">
                 <div>
-                  <CheckCircle2 size={44} className="mx-auto text-wa" aria-hidden />
+                  <CheckCircle2 size={44} className="mx-auto text-emerald-700" aria-hidden />
                   <h2 className="font-display mt-5 text-3xl font-semibold text-cream">Your email is ready to send</h2>
                   <p className="mx-auto mt-3 max-w-md leading-relaxed text-muted">
                     We've opened your mail app with everything prefilled to {site.email} —
@@ -147,7 +147,7 @@ export default function Contact() {
                       setSent(false);
                       setFields(empty);
                     }}
-                    className="mt-7 rounded-full border border-line px-6 py-3 text-sm font-semibold text-cream transition-colors hover:border-acid/50"
+                    className="mt-7 rounded-full border border-line px-6 py-3 text-sm font-semibold text-cream transition-colors hover:border-[#101014]/30"
                   >
                     Write another message
                   </button>
@@ -197,7 +197,7 @@ export default function Contact() {
                 </div>
                 <button
                   type="submit"
-                  className="group mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-acid px-6 py-3.5 font-display text-base font-semibold text-ink-2 transition-all hover:-translate-y-0.5 hover:shadow-[0_0_36px_rgba(228,255,58,.35)] sm:w-auto"
+                  className="group mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#101014] px-6 py-3.5 font-display text-base font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#23232b] sm:w-auto"
                 >
                   Send message
                   <Send size={16} className="transition-transform group-hover:translate-x-0.5" aria-hidden />

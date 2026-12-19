@@ -42,8 +42,8 @@ export default function Industries() {
             <HoverImageReveal
               items={hoverItems}
               font={{ fontFamily: "'Inter Tight', Inter, sans-serif", fontWeight: 600, fontSize: small ? 21 : 44, lineHeight: "1.05em", letterSpacing: "-0.03em" }}
-              textColor="#f8f6f0"
-              dimColor="rgba(248,246,240,.28)"
+              textColor="#101014"
+              dimColor="rgba(16,16,20,.32)"
               align="left"
               rowGap={14}
               imageWidth={small ? 240 : 340}
@@ -75,11 +75,11 @@ export default function Industries() {
                 />
                 <div className="p-7">
                   <h2 className="font-display text-xl font-semibold text-cream">{ind.name}</h2>
-                  <p className="mt-3 rounded-xl border border-line bg-cream/[.03] px-3.5 py-2.5 font-mono text-[11px] leading-relaxed tracking-wide text-acid">
+                  <p className="mt-3 rounded-xl border border-line bg-cream/[.03] px-3.5 py-2.5 font-mono text-[11px] leading-relaxed tracking-wide text-lime-800">
                     {ind.journey}
                   </p>
                   <p className="mt-4 text-sm leading-relaxed text-muted">{ind.body}</p>
-                  <Link to="/contact" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-acid">
+                  <Link to="/contact" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-lime-800">
                     Build this journey
                     <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden />
                   </Link>

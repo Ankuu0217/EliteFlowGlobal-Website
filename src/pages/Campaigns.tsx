@@ -45,7 +45,7 @@ export default function Campaigns() {
           {features.map(({ icon: Icon, title, body }, i) => (
             <Reveal key={title} delay={(i % 2) * 0.08}>
               <article className="glass card-hover h-full rounded-3xl p-7 sm:p-8">
-                <Icon size={26} className="text-acid" aria-hidden />
+                <Icon size={26} className="text-lime-800" aria-hidden />
                 <h2 className="font-display mt-5 text-xl font-semibold text-cream">{title}</h2>
                 <p className="mt-2.5 leading-relaxed text-muted">{body}</p>
               </article>
@@ -66,13 +66,13 @@ export default function Campaigns() {
           <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {funnel.map(({ icon: Icon, label, body }, i) => (
               <Reveal key={label} delay={i * 0.09}>
-                <li className="relative h-full rounded-3xl border border-line bg-gradient-to-b from-cream/[.06] to-transparent p-7">
+                <li className="relative h-full rounded-3xl border border-line bg-gradient-to-b from-white to-transparent p-7">
                   <p className="font-mono text-xs text-dim">STEP {i + 1}</p>
-                  <Icon size={26} className="mt-4 text-wa" aria-hidden />
+                  <Icon size={26} className="mt-4 text-emerald-700" aria-hidden />
                   <h3 className="font-display mt-3 text-xl font-semibold text-cream">{label}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{body}</p>
                   {i < funnel.length - 1 && (
-                    <span className="absolute -right-3 top-1/2 hidden -translate-y-1/2 text-acid lg:block" aria-hidden>→</span>
+                    <span className="absolute -right-3 top-1/2 hidden -translate-y-1/2 text-lime-800 lg:block" aria-hidden>→</span>
                   )}
                 </li>
               </Reveal>

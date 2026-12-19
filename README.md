@@ -5,6 +5,18 @@ campaigns, broadcasting and click-to-WhatsApp ads from our own messaging
 portal, with AI automation as the intelligence layer.
 Tagline: *Less busywork. More business.*
 
+## Design — light premium (Dec 2026 redesign)
+
+Whole site re-skinned light, inspired by the Refero reference screen the
+owner chose (bright near-white canvas `#f8f8f6`, spacious editorial layout,
+slim nav, calm centred hero — "The API for WhatsApp." — with a radial collage
+of floating saturated WhatsApp product cards cropped by the viewport).
+Layout/style inspiration only; all copy, cards and assets are original.
+Design tokens live in `src/index.css` (`@theme`): canvas/alt-band/white
+cards, ink text, grey secondary, hairlines, soft multilevel shadows, brand
+accents emerald/lime/violet tuned for light (AA body text). Black filled
+primary CTAs + light secondary CTAs throughout; no dark sections.
+
 ## Stack
 
 - Vite + React 19 + TypeScript
@@ -18,7 +30,7 @@ Tagline: *Less busywork. More business.*
 
 | Route | Page |
 |---|---|
-| `/` | Home — Originkit hero, services, portal showcase, gallery ribbon, how it works, capability carousel, industries, pricing/source-code teasers, stipple band, FAQ, CTA |
+| `/` | Home — light floating-card hero, services, portal showcase, gallery ribbon, how it works, capability carousel, industries, pricing/source-code teasers, stipple band, FAQ, CTA |
 | `/platform` | WhatsApp API & portal, automation/AI agents, developer snippet, compliance |
 | `/campaigns` | Broadcasting: segmentation, scheduling, personalisation, templates, analytics funnel |
 | `/ads` | Click-to-WhatsApp ads, lead gen, retargeting, ad→chat→CRM funnel |
@@ -68,26 +80,25 @@ Design tokens (colours/fonts) are in `src/index.css` under `@theme`.
 Fetched components live in `src/components/originkit/` and their mechanics /
 effects are used as delivered:
 
-- `hero-90` → home hero (Onyx Riddle cube, scan-grid button, text sweep)
-- `footer-05` → site-wide footer (glowing hourglass light, animated wordmark)
-- `ui/hover-image-reveal` → industries list (Home + Industries) with local
-  SVG panels in `public/images/` (no external stock)
-- `ui/stipple-flow` → "BROADCAST" statement band on Home
-- `ui/field-soft-blurred` → CTA band background (emerald/violet)
+- `ui/hover-image-reveal` → industries list (Home + Industries), rethemed
+  ink-on-light, with local SVG panels in `public/images/` (no external stock)
+- `ui/stipple-flow` → "BROADCAST" statement band on Home (emerald ink on
+  near-white)
+- `ui/field-soft-blurred` → CTA band background (pastel emerald/violet)
+- `hero-90` and `footer-05` were **removed in the light redesign**: the
+  dark cube hero and glowing-hourglass/light-on-dark wordmark footer could
+  not be themed light tastefully. Replaced by in-house equivalents —
+  `src/components/Hero.tsx` (floating-card collage hero) and
+  `src/components/Footer.tsx` (light footer, gradient wordmark, real
+  links/contact). Their files, shims and local Michroma/Switzer fonts were
+  deleted; nothing references them.
 - `dust-carousel` **could not be fetched** (Originkit daily limit), so an
   equivalent was built in-house: `src/components/CapabilityCarousel.tsx`
   (draggable/auto cards over a particle-dust canvas). Nothing there is
   labelled Originkit.
 
-**Rebrand exception:** hero-90 and footer-05 ship with demo branding
-("Vanta Robotics" / "Vane", fake links). Their structure, animation and
-effects are untouched; **only copy, brand colours and links** were changed
-in `vanta-hero-content.tsx`, `vane-footer-content.tsx` and `wordmark.tsx`
-to EliteFlowGlobal (headline, real routes, real email/phone). Palette
-tweaks for the hero/footer also live as CSS-variable overrides in
-`src/index.css`. The CLI's ~18-family Google Fonts import was trimmed to
-the fonts actually used (Inter Tight, Inter, JetBrains Mono, Kalam);
-Michroma/Switzer load locally from `public/originkit/`.
+The CLI's ~18-family Google Fonts import was trimmed to the fonts actually
+used (Inter Tight, Inter, JetBrains Mono, Kalam).
 
 Type note: delivered Originkit code isn't strict-TS clean, so it is
 excluded from `tsc` (`tsconfig.app.json` `exclude`) and our imports get
@@ -96,13 +107,14 @@ typed shims in `src/shims/*.d.ts`. Vite still bundles the real components.
 ## ThreeUI equivalents (implemented in-house, no ThreeUI source fetched)
 
 - **WarpField equivalent** → `src/components/WarpField.tsx`: three.js
-  emerald/acid warp streaks + luminous tiles (Platform hero, Source Code
-  CTA). DPR capped, pauses offscreen, static frame under reduced motion.
+  emerald/lime/violet warp streaks + luminous tiles on the light canvas
+  (Platform hero, Source Code CTA). DPR capped, pauses offscreen, static
+  frame under reduced motion.
 - **Gallery equivalent** → `src/components/GalleryRibbon.tsx`: CSS-3D
   curved panel ribbon orbiting a vertical axis (portal modules).
-- **AnimatedTopDock equivalent** → `src/components/Nav.tsx`: glass capsule
-  nav with hover magnification on desktop, accessible semantics, mobile
-  menu. On Home it slides in after the hero (hero carries its own header).
+- **Nav** → `src/components/Nav.tsx`: slim light top bar (logo left, links
+  centre-left, Contact + black "Book a demo" right), always visible,
+  hairline + blur on scroll, accessible semantics, mobile menu.
 - **Skipped:** VantaRiftLandingPage (space expedition) and Sketchbook
   (Singapore sketchbook) — off-brand for a WhatsApp SaaS. Not implemented.
 
@@ -117,7 +129,7 @@ typed shims in `src/shims/*.d.ts`. Vite still bundles the real components.
    (`src/pages/Contact.tsx`). Wire a real backend/EmailJS/Formspree there
    for in-page submission.
 4. **Social links** — none verified, so footer links to email/phone/demo.
-   Add real profiles in `vane-footer-content.tsx` when confirmed.
+   Add real profiles in `src/components/Footer.tsx` when confirmed.
 5. **Legal pages** — `/privacy` and `/terms` are honest placeholders;
    have final text reviewed by a lawyer.
 6. **OG image** — `public/og-image.svg` is a generated placeholder;

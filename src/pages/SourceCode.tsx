@@ -72,7 +72,7 @@ export default function SourceCode() {
           {included.map(({ icon: Icon, title, body }, i) => (
             <Reveal key={title} delay={(i % 3) * 0.08}>
               <article className="glass card-hover h-full rounded-3xl p-7">
-                <Icon size={24} className="text-acid" aria-hidden />
+                <Icon size={24} className="text-lime-800" aria-hidden />
                 <h3 className="font-display mt-5 text-lg font-semibold text-cream">{title}</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-muted">{body}</p>
               </article>
@@ -89,14 +89,14 @@ export default function SourceCode() {
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
           {models.map((m, i) => (
             <Reveal key={m.name} delay={i * 0.08}>
-              <article className={`flex h-full flex-col rounded-[1.75rem] p-8 ${i === 2 ? "border border-acid/50 bg-gradient-to-b from-acid/12 to-panel" : "glass"}`}>
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-acid">{m.tag}</p>
+              <article className={`flex h-full flex-col rounded-[1.75rem] p-8 ${i === 2 ? "border border-lime-600/50 bg-gradient-to-b from-lime-200/70 to-panel" : "glass"}`}>
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-lime-800">{m.tag}</p>
                 <h3 className="font-display mt-3 text-2xl font-semibold text-cream">{m.name}</h3>
                 <p className="mt-3 leading-relaxed text-muted">{m.body}</p>
                 <ul className="mt-6 flex-1 space-y-3 border-t border-line pt-6">
                   {m.points.map((p) => (
                     <li key={p} className="flex gap-2.5 text-sm text-cream/90">
-                      <Check size={16} className="mt-0.5 shrink-0 text-wa" aria-hidden /> {p}
+                      <Check size={16} className="mt-0.5 shrink-0 text-emerald-700" aria-hidden /> {p}
                     </li>
                   ))}
                 </ul>
@@ -119,7 +119,7 @@ export default function SourceCode() {
             ].map(({ icon: Icon, title, body }, i) => (
               <Reveal key={title} delay={i * 0.08}>
                 <article className="glass card-hover h-full rounded-3xl p-7">
-                  <Icon size={26} className="text-wa" aria-hidden />
+                  <Icon size={26} className="text-emerald-700" aria-hidden />
                   <h3 className="font-display mt-5 text-lg font-semibold text-cream">{title}</h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-muted">{body}</p>
                 </article>
@@ -138,7 +138,7 @@ export default function SourceCode() {
               ].map(([n, title, body], i) => (
                 <Reveal key={n} delay={i * 0.08}>
                   <li className="glass h-full rounded-3xl p-7">
-                    <p className="font-mono text-sm font-semibold text-acid">{n}</p>
+                    <p className="font-mono text-sm font-semibold text-lime-800">{n}</p>
                     <h3 className="font-display mt-4 text-lg font-semibold text-cream">{title}</h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-muted">{body}</p>
                   </li>
@@ -175,11 +175,11 @@ export default function SourceCode() {
           </LazyMount>
           <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" aria-hidden />
           <div className="relative px-6 py-16 text-center sm:px-12 sm:py-24">
-            <Code2 size={30} className="mx-auto text-acid" aria-hidden />
+            <Code2 size={30} className="mx-auto text-lime-800" aria-hidden />
             <h2 className="font-display mx-auto mt-5 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight text-cream sm:text-6xl">
               Build your WhatsApp business on <span className="marker">our engine</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-cream/80">
+            <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-muted">
               Book a walkthrough and see the portal, the admin and the code structure —
               then decide which model fits your ambitions.
             </p>

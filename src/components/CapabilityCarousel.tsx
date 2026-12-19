@@ -63,7 +63,7 @@ export default function CapabilityCarousel() {
         }
         ctx.beginPath();
         ctx.arc(p.x * canvas.width, p.y * canvas.height, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.acid ? "rgba(228,255,58,.5)" : "rgba(37,211,102,.45)";
+        ctx.fillStyle = p.acid ? "rgba(101,163,13,.45)" : "rgba(14,159,90,.4)";
         ctx.fill();
       }
       if (running && !reduce) raf = requestAnimationFrame(draw);
@@ -98,7 +98,7 @@ export default function CapabilityCarousel() {
   }, []);
 
   return (
-    <div className="relative overflow-hidden rounded-[2rem] border border-line bg-panel/60 py-4">
+    <div className="relative overflow-hidden rounded-[2rem] border border-line bg-white/60 py-4">
       <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden />
       <div
         ref={trackRef}
@@ -116,10 +116,10 @@ export default function CapabilityCarousel() {
             className="glass card-hover group w-[280px] shrink-0 snap-start rounded-3xl p-6 sm:w-[320px]"
           >
             <div className="flex items-start justify-between">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-wa/30 to-violet/30">
-                <Icon size={22} className="text-acid" aria-hidden />
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-emerald-200/70 to-violet-200/70">
+                <Icon size={22} className="text-lime-800" aria-hidden />
               </span>
-              <ArrowUpRight size={18} className="text-dim transition-all group-hover:translate-x-0.5 group-hover:text-acid" aria-hidden />
+              <ArrowUpRight size={18} className="text-dim transition-all group-hover:translate-x-0.5 group-hover:text-lime-800" aria-hidden />
             </div>
             <h3 className="font-display mt-5 text-xl font-semibold text-cream">{title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">{body}</p>

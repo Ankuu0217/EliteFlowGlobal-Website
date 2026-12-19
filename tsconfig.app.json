@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    "types": ["vite/client"],
+    "allowArbitraryExtensions": true,
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "paths": {
+      "@/components/originkit/hero-90": ["./src/shims/hero-90.d.ts"],
+      "@/components/originkit/footer-05": ["./src/shims/footer-05.d.ts"],
+      "@/components/originkit/ui/hover-image-reveal": ["./src/shims/hover-image-reveal.d.ts"],
+      "@/components/originkit/ui/stipple-flow": ["./src/shims/stipple-flow.d.ts"],
+      "@/components/originkit/ui/field-soft-blurred": ["./src/shims/field-soft-blurred.d.ts"],
+      "@/*": ["./src/*"]
+    },
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src"],
+  "exclude": ["src/components/originkit"]
+}

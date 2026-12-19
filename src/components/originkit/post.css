@@ -1,0 +1,503 @@
+.vt {
+  --ink: #111114;
+  --muted: #6c6c72;
+  --amber: #e5383b;
+  --ground: #e9e9e6;
+  --line: rgba(17, 17, 20, 0.1);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  background: radial-gradient(90% 70% at 50% 60%, #f3f3f1, var(--ground) 70%);
+  color: var(--ink);
+  font-family: var(--font-switzer), system-ui, sans-serif;
+}
+
+/* NOTE: always write -webkit-backdrop-filter before backdrop-filter. The CSS compiler merges the pair
+   and keeps the last one, and Chrome ignores the prefixed form. */
+
+/* The wordmark sits behind the transparent canvas, so the robot stands in front of it. */
+.vt-word {
+  position: absolute;
+  z-index: 0;
+  top: 13%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.vt-word > * {
+  justify-content: center !important;
+}
+
+/* The glass and the wordmark it refracts fill the frame. */
+.vt-glass {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.vt-glass > * {
+  width: 100%;
+  height: 100%;
+}
+
+.vt-canvas {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.vt-canvas:active {
+  cursor: grabbing;
+}
+
+/* ------------------------------------------------------------------ top */
+
+.vt-top {
+  position: absolute;
+  z-index: 3;
+  top: 26px;
+  left: 40px;
+  right: 40px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.vt-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.vt-logo span {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-michroma), system-ui, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.vt-logo em {
+  font-family: var(--font-switzer), system-ui, sans-serif;
+  font-size: 12.5px;
+  font-style: normal;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.vt-mark {
+  width: 30px;
+  height: 30px;
+}
+
+.vt-mark path:first-child {
+  fill: var(--ink);
+}
+
+.vt-mark path:last-child {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vt-top nav {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 6px 20px -12px rgba(0, 0, 0, 0.2);
+}
+
+.vt-top nav a {
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.vt-top nav a:hover {
+  color: var(--ink);
+}
+
+.vt-top nav a[data-on] {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.vt-top > :last-child {
+  justify-self: end;
+}
+
+/* ------------------------------------------------------- side copy */
+
+.vt-mission {
+  position: absolute;
+  z-index: 3;
+  left: 40px;
+  top: 30%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 360px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.vt-tag {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  font-family: var(--font-michroma), system-ui, sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--amber);
+}
+
+/* Telemetry: a frosted card on the right. */
+.vt-tele {
+  position: absolute;
+  z-index: 3;
+  right: 40px;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 250px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 20px 40px -26px rgba(0, 0, 0, 0.35);
+}
+
+.vt-tele-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vt-tele-head b {
+  font-family: var(--font-michroma), system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.vt-tele-head span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.vt-tele-head i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b9b9bf;
+}
+
+.vt-tele-head i[data-on] {
+  background: var(--amber);
+  box-shadow: 0 0 0 3px rgba(229, 56, 59, 0.3);
+}
+
+/* Foot contact: one bar per leg, full when planted. */
+.vt-tele dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.vt-tele dt {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.vt-tele dd {
+  margin: 2px 0 0;
+  font-family: var(--font-michroma), system-ui, sans-serif;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------ bottom */
+
+.vt-stat {
+  position: absolute;
+  z-index: 3;
+  left: 40px;
+  bottom: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vt-stat > span:last-child {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* The teardown console: views, modes, walk. */
+.vt-console {
+  position: absolute;
+  z-index: 3;
+  right: 40px;
+  bottom: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 560px;
+  padding: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 20px 40px -26px rgba(0, 0, 0, 0.35);
+}
+
+.vt-seg {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(17, 17, 20, 0.06);
+}
+
+.vt-seg button {
+  position: relative;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+/* The active option fills with ink; a plain colour change, so nothing flies in from elsewhere. */
+.vt-seg button {
+  transition:
+    color 0.25s,
+    background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vt-seg button[data-on] {
+  color: #ffffff;
+  background: var(--ink);
+}
+
+
+
+.vt-seg em {
+  position: relative;
+  z-index: 1;
+  font-style: normal;
+}
+
+.vt-walk {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--amber);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.vt-tour {
+  position: absolute;
+  right: 18px;
+  bottom: calc(100% + 8px);
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------- callouts */
+
+/* A leader out to the side, then the label. */
+.vt a:focus-visible,
+.vt button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* -------------------------------------------- tall frames and phones */
+
+@media (max-aspect-ratio: 1/1) {
+  .vt-word {
+    top: 16%;
+  }
+  .vt-mission {
+    top: auto;
+    bottom: 230px;
+  }
+  .vt-tele {
+    top: auto;
+    bottom: 130px;
+  }
+  .vt-stat {
+    bottom: 120px;
+  }
+  .vt-console {
+    left: 40px;
+    right: 40px;
+    max-width: none;
+    justify-content: center;
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 860px) {
+  .vt-top {
+    left: 16px;
+    right: 16px;
+    grid-template-columns: 1fr auto;
+  }
+  .vt-top nav,
+  .vt-logo em,
+  .vt-tele,
+  .vt-mission {
+    display: none;
+  }
+  .vt-word > * {
+    font-size: 15.5vw !important;
+  }
+  .vt-stat {
+    left: 16px;
+    bottom: 150px;
+  }
+  .vt-console {
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+  }
+  .vt-tour {
+    display: none;
+  }
+}
+
+/* Spread the labels so neighbouring parts never stack their cards. */
+/* Recent commands, newest on top. */
+.vt-log {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+/* Finish swatches in the console. */
+.vt-seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.vt-seg button i {
+  position: relative;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+.vt-act {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(17, 17, 20, 0.06);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+
+.vt-act:hover {
+  background: rgba(17, 17, 20, 0.12);
+}
+
+/* the headline, in the wordmark's face */
+.vt-head {
+  margin: 4px 0 4px;
+  font-family: var(--font-michroma), system-ui, sans-serif;
+  font-size: clamp(24px, 2.3vw, 40px);
+  line-height: 1.15;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* VANTA across the whole frame, faint, behind the cube */
+.vt-word {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  font-family: var(--font-michroma), system-ui, sans-serif;
+  font-size: 17vw;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(17, 17, 20, 0.09);
+  background: linear-gradient(180deg, rgba(17, 17, 20, 0.05), rgba(17, 17, 20, 0));
+  -webkit-background-clip: text;
+  background-clip: text;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .vt-word {
+    font-size: 19vw;
+    top: 40%;
+  }
+  .vt-mission {
+    top: auto;
+    bottom: 200px;
+  }
+}
